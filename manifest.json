@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "DDYS FlowScan 广告过滤助手",
+  "version": "1.0.0",
+  "description": "自动识别并过滤视频流中的广告片段，为低端影视 DDYS.IO 用户提供纯净观影体验",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.ddys.io/*"
+  ],
+  "background": {
+    "service_worker": "background.min.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.ddys.io/*"],
+      "js": ["content.min.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.min.js"],
+      "matches": ["*://*.ddys.io/*"]
+    }
+  ]
+}
